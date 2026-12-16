@@ -1,6 +1,6 @@
 pandas>=2.0
 numpy>=1.26
-scikit-learn>=1.4
+scikit-learn>=1.9.1,<1.10  # saved models need this version
 joblib>=1.3
 shap>=0.45
 statsmodels>=0.14
