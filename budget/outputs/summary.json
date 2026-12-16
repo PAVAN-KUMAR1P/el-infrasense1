@@ -1,0 +1,16 @@
+{
+ "best_model": "ridge",
+ "rows": 120,
+ "districts": 30,
+ "periods": 4,
+ "state_trend_pct": 6.6,
+ "beats_baseline_on_new_period": false,
+ "dev_model": "ridge",
+ "dev_mae": 1.904,
+ "dev_baseline_same": 2.08,
+ "dev_baseline_avg": 2.065,
+ "state_score_now": 43.1,
+ "state_score_next": 43.9,
+ "state_worst_error": 1.4,
+ "score_points_for_10pct_more_budget": 0.106
+}

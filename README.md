@@ -27,7 +27,8 @@ A notebook that walks through everything (runs on Colab too) is in `notebooks/`.
 | `src/analysis.py` | PCA weights, rank sensitivity, forecasting, SHAP, Moran's I, fixed effects |
 | `main.py` | Runs the whole modelling pipeline |
 | `export_dashboard.py` | Exports everything the dashboard needs to `dashboard/data.json` |
-| `dashboard/index.html` | The dashboard (plain HTML/JS, no build step) |
+| `dashboard/index.html`, `app.js`, `style.css` | The website: four pages (Map, Districts, Budget, About) in plain HTML/JS, no build step |
+| `dashboard/budget.html` | State budget figures for the Budget page, written by `budget/src/split_budget.py --page` |
 | `api/main.py` | FastAPI service: index, district detail, simulate, predict income |
 | `db/schema.sql`, `db/load.py` | PostgreSQL schema and loader (falls back to SQLite) |
 | `pipeline/` | The PDF-to-CSV extraction code and `update.py` for adding a new edition |
@@ -55,7 +56,9 @@ The 36 indicators are grouped into the nine parameters. Each is scaled 0-100 wit
 
 ## Dashboard
 
-Heat map with an animated timeline, adjustable weights (equal or PCA), ranking with rank ranges, district profile (forecast, SHAP income drivers), comparison with another district or the state, suggestions, what-if simulator, budget planner with editable unit costs, findings, CSV and PDF downloads, and an English/Kannada toggle. Values filled in or corrected during cleaning are marked "est.". The budget planner's unit costs are rough illustrative assumptions, not official figures.
+Four pages share one menu, and the district, year, language and weights you choose carry across them: **Map** (map, ranking, weights), **Districts** (profile, compare, suggestions, what-if), **Budget** (district planner and state budget splitter) and **About** (findings, model accuracy, method, downloads).
+
+Heat map with an animated timeline, adjustable weights (equal or PCA), ranking with rank ranges, district profile (forecast, SHAP income drivers), comparison with another district or the state, suggestions, what-if simulator, budget planner with editable unit costs, state budget splitter, findings, CSV and PDF downloads, and an English/Kannada toggle. Values filled in or corrected during cleaning are marked "est.". The budget planner funds each district's real shortages, using weights partly learned from all districts (run `python src/planner_weights.py` before `export_dashboard.py`). Its unit costs are rough illustrative assumptions, not official figures.
 
 ## API
 

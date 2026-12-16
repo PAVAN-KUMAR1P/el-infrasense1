@@ -89,7 +89,10 @@ Tiers are natural breaks of the index: one-dimensional k-means with k = 4, fitte
 ## 8. Simulator and budget planner
 
 - **Simulator.** Rescores the district with that year's bounds while every other district stays fixed, then ranks it against them. The income change is exp(ridge(x′) − ridge(x)) − 1.
-- **Budget planner.** Greedy allocation: at each step it buys whichever item adds the most index points per rupee, until the budget runs out or every item reaches the year's 95th-percentile bound. One unit is converted into an indicator change using the district's population, area or net sown area.
+- **Budget planner.** Pays only for shortages. An item's level is its middle value over the latest three editions, and its target is the state's top-quarter level that year. Money is shared by shortage x weight, with no item above 40% until the others are full, then rounded to whole units. It no longer buys the cheapest index points, which had favoured police stations.
+  - **Weights** (`src/planner_weights.py`): half equal, half learned. The learned half is the item's link with per-capita income across districts and years, after removing population, density, 2011 literacy and the year. Bengaluru Urban is left out. On unseen districts the weighted items correlate 0.60 with income, against 0.58 with equal weights. These are links, not causes.
+  - **Judgements, not data results:** police stations are off at the start (their link with income is positive, +0.24, but they are a public safety decision), and irrigation is skipped where normal rainfall is 1,500 mm or more.
+  - One unit is converted into an indicator change using the district's population, area or net sown area.
   - Unit costs are illustrative defaults and can be edited: school ₹60 lakh, anganwadi ₹15 lakh, rural road ₹45 lakh/km, district or state road ₹250 lakh/km, piped water scheme ₹120 lakh, police station ₹400 lakh, irrigation ₹2 lakh/ha, electricity connection ₹0.3 lakh.
 
 ## 9. Known limitations

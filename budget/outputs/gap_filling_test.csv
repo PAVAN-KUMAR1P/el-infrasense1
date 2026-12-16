@@ -1,0 +1,13 @@
+sector,hidden_year,method,mean_error_pct,worst_error_pct
+education,2018-19,by population,26.1,271.2
+education,2018-19,by district's total budget (same % everywhere),4.2,20.6
+education,2018-19,"district's own sector share, scaled to state total",1.8,6.7
+education,2024-25,by population,29.6,320.9
+education,2024-25,by district's total budget (same % everywhere),5.4,26.0
+education,2024-25,"district's own sector share, scaled to state total",1.8,6.3
+medical_health,2018-19,by population,38.4,461.2
+medical_health,2018-19,by district's total budget (same % everywhere),18.6,60.5
+medical_health,2018-19,"district's own sector share, scaled to state total",6.2,19.6
+medical_health,2024-25,by population,45.9,643.6
+medical_health,2024-25,by district's total budget (same % everywhere),20.1,66.0
+medical_health,2024-25,"district's own sector share, scaled to state total",6.3,24.4

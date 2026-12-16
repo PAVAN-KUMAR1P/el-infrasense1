@@ -1,0 +1,127 @@
+budget_year,sector,district,allocation_lakh
+2024-25,education,Bengaluru Urban,122078.29
+2024-25,education,Bengaluru Rural,38627.25
+2024-25,education,Chitradurga,85277.43
+2024-25,education,Kolar,64715.98
+2024-25,education,Shivamogga,90345.05
+2024-25,education,Tumakuru,131032.27
+2024-25,education,Davanagere,81306.45
+2024-25,education,Ramanagara,41616.02
+2024-25,education,Chikkaballapura,50929.35
+2024-25,education,Mysuru,100294.77
+2024-25,education,Chikkamagaluru,60568.18
+2024-25,education,Dakshina Kannada,60031.23
+2024-25,education,Hassan,89472.44
+2024-25,education,Kodagu,19116.58
+2024-25,education,Mandya,68730.52
+2024-25,education,Chamarajanagar,36693.07
+2024-25,education,Udupi,40061.59
+2024-25,education,Belagavi,205291.64
+2024-25,education,Vijayapura,126547.82
+2024-25,education,Dharwad,74647.5
+2024-25,education,Uttara Kannada,83019.23
+2024-25,education,Bagalkote,94316.51
+2024-25,education,Gadag,52428.18
+2024-25,education,Haveri,82422.71
+2024-25,education,Kalaburagi,114368.11
+2024-25,education,Ballari,37973.87
+2024-25,education,Bidar,84595.85
+2024-25,education,Raichur,71365.64
+2024-25,education,Yadgir,41821.97
+2024-25,education,Koppal,61325.69
+2024-25,education,Vijayanagara,65573.88
+2024-25,medical_health,Bengaluru Urban,6566.71
+2024-25,medical_health,Bengaluru Rural,4417.01
+2024-25,medical_health,Chitradurga,9069.12
+2024-25,medical_health,Kolar,5325.03
+2024-25,medical_health,Shivamogga,8372.94
+2024-25,medical_health,Tumakuru,9210.53
+2024-25,medical_health,Davanagere,7319.02
+2024-25,medical_health,Ramanagara,5304.02
+2024-25,medical_health,Chikkaballapura,4151.82
+2024-25,medical_health,Mysuru,11554.71
+2024-25,medical_health,Chikkamagaluru,6773.93
+2024-25,medical_health,Dakshina Kannada,6185.07
+2024-25,medical_health,Hassan,11356.72
+2024-25,medical_health,Kodagu,3448.71
+2024-25,medical_health,Mandya,8988.21
+2024-25,medical_health,Chamarajanagar,4467.2
+2024-25,medical_health,Udupi,5320.74
+2024-25,medical_health,Belagavi,15371.34
+2024-25,medical_health,Vijayapura,8598.47
+2024-25,medical_health,Dharwad,4064.0
+2024-25,medical_health,Uttara Kannada,6203.81
+2024-25,medical_health,Bagalkote,7296.12
+2024-25,medical_health,Gadag,5069.5
+2024-25,medical_health,Haveri,6237.53
+2024-25,medical_health,Kalaburagi,14084.49
+2024-25,medical_health,Ballari,6457.75
+2024-25,medical_health,Bidar,8786.45
+2024-25,medical_health,Raichur,6074.78
+2024-25,medical_health,Yadgir,5656.69
+2024-25,medical_health,Koppal,6796.31
+2024-25,medical_health,Vijayanagara,7357.04
+2018-19,education,Bengaluru Urban,88658.55
+2018-19,education,Bengaluru Rural,29960.36
+2018-19,education,Chitradurga,61052.34
+2018-19,education,Kolar,48191.7
+2018-19,education,Shivamogga,63027.17
+2018-19,education,Tumakuru,96216.05
+2018-19,education,Davanagere,65899.51
+2018-19,education,Ramanagara,32267.57
+2018-19,education,Chikkaballapura,38531.91
+2018-19,education,Mysuru,73994.35
+2018-19,education,Chikkamagaluru,44912.47
+2018-19,education,Dakshina Kannada,48334.86
+2018-19,education,Hassan,66468.01
+2018-19,education,Kodagu,15312.99
+2018-19,education,Mandya,51936.33
+2018-19,education,Chamarajanagar,27669.08
+2018-19,education,Udupi,30169.88
+2018-19,education,Belagavi,147434.25
+2018-19,education,Vijayapura,87253.7
+2018-19,education,Dharwad,52179.89
+2018-19,education,Uttara Kannada,60129.15
+2018-19,education,Bagalkote,67301.41
+2018-19,education,Gadag,38280.13
+2018-19,education,Haveri,56763.63
+2018-19,education,Kalaburagi,83354.35
+2018-19,education,Ballari,64912.59
+2018-19,education,Bidar,62021.31
+2018-19,education,Raichur,55958.92
+2018-19,education,Yadgir,33578.4
+2018-19,education,Koppal,44064.81
+2018-19,medical_health,Bengaluru Urban,4811.62
+2018-19,medical_health,Bengaluru Rural,3123.77
+2018-19,medical_health,Chitradurga,5691.72
+2018-19,medical_health,Kolar,3738.78
+2018-19,medical_health,Shivamogga,5420.26
+2018-19,medical_health,Tumakuru,5929.9
+2018-19,medical_health,Davanagere,5335.47
+2018-19,medical_health,Ramanagara,3480.83
+2018-19,medical_health,Chikkaballapura,2907.96
+2018-19,medical_health,Mysuru,7749.42
+2018-19,medical_health,Chikkamagaluru,4945.09
+2018-19,medical_health,Dakshina Kannada,4038.72
+2018-19,medical_health,Hassan,7415.15
+2018-19,medical_health,Kodagu,2233.31
+2018-19,medical_health,Mandya,5751.45
+2018-19,medical_health,Chamarajanagar,2676.6
+2018-19,medical_health,Udupi,3282.08
+2018-19,medical_health,Belagavi,9115.85
+2018-19,medical_health,Vijayapura,5016.84
+2018-19,medical_health,Dharwad,2607.77
+2018-19,medical_health,Uttara Kannada,4761.98
+2018-19,medical_health,Bagalkote,4295.4
+2018-19,medical_health,Gadag,2949.93
+2018-19,medical_health,Haveri,3795.23
+2018-19,medical_health,Kalaburagi,8566.79
+2018-19,medical_health,Ballari,6667.28
+2018-19,medical_health,Bidar,5377.48
+2018-19,medical_health,Raichur,3507.25
+2018-19,medical_health,Yadgir,3532.72
+2018-19,medical_health,Koppal,3711.05
+2024-25,education,Lumpsum,282257.0
+2024-25,medical_health,Lumpsum,27240.27
+2018-19,education,Lumpsum,1837.33
+2018-19,medical_health,Lumpsum,4500.3

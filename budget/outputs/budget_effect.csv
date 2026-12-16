@@ -1,0 +1,8 @@
+comparison,sample,growth_change_pts_for_10pct_more_budget,ci95_low,ci95_high,p_value,rows
+"between districts, controlling for income and size",all districts,-0.32,-0.634,-0.005,0.046,120
+"between districts, controlling for income and size",without Bengaluru Urban,-0.253,-0.673,0.168,0.239,116
+within the same district over time,all districts,0.575,-3.017,4.166,0.754,120
+within the same district over time,without Bengaluru Urban,1.539,-3.239,6.317,0.528,116
+"overall score, same district over time (change in score points)",all districts,1.19,-0.46,2.841,0.158,120
+"education score, same district over time (change in score points)",all districts,-3.852,-7.198,-0.506,0.024,120
+"healthcare score, same district over time (change in score points)",all districts,3.998,-3.097,11.094,0.269,120

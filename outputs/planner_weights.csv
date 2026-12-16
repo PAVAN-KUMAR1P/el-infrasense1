@@ -1,0 +1,9 @@
+item,link_with_income,low_80,high_80,share_positive,first_3_editions,last_3_editions,weight,on_by_default
+schools_per_lakh,-0.094,-0.316,0.153,0.31,-0.082,-0.086,0.5,True
+anganwadis_per_lakh,0.073,-0.148,0.283,0.702,0.067,0.086,0.678,True
+rural_road_km_per_100km2,0.471,0.282,0.626,0.994,0.422,0.526,1.645,True
+highway_km_per_100km2,0.038,-0.209,0.312,0.602,0.005,0.058,0.591,True
+piped_water_schemes_per_lakh,0.094,-0.012,0.231,0.86,0.176,0.107,0.727,True
+police_stations_per_lakh,0.241,0.028,0.437,0.924,0.2,0.297,1.087,False
+irrigated_share_pct,0.507,0.311,0.641,1.0,0.497,0.534,1.732,True
+electricity_consumers_per_1000,0.258,0.07,0.479,0.954,0.232,0.295,1.126,True

@@ -119,6 +119,10 @@ def main():
                        "fcMethod": summ["forecast_method"], "fcMae": summ["forecast_backtest_mae"],
                        "fe": fe.to_dict("records"), "shapBase": summ["shap_base_value"],
                        "scores": pd.read_csv(O / "model_scores.csv").round(3).to_dict("records")}
+    pw_ = pd.read_csv(O / "planner_weights.csv")     # from src/planner_weights.py
+    out["planner"] = {r.item: {"w": round(float(r.weight), 1), "on": bool(r.on_by_default)} for r in pw_.itertuples()}
+    rain = df.groupby("district")["normal_annual_rainfall_mm"].median()      # irrigation is not a shortage where it rains this much
+    out["planner"]["irrigated_share_pct"]["skip"] = sorted(rain[rain >= 1500].index)
     (ROOT / "dashboard").mkdir(exist_ok=True)
     s = json.dumps(out, separators=(",", ":"), allow_nan=False)
     (ROOT / "dashboard" / "data.json").write_text(s)

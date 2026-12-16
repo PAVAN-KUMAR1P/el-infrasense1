@@ -1,0 +1,49 @@
+target,test,model,mae_points
+score_overall,new period,baseline: score stays the same,2.08
+score_overall,new period,baseline: average change of other periods,2.065
+score_overall,new period,ridge | own score + budget,1.904
+score_overall,new period,extra_trees | own score + budget,2.054
+score_overall,new period,ridge | own score only,1.925
+score_overall,new period,extra_trees | own score only,2.033
+score_overall,new period,ridge | everything,1.986
+score_overall,new period,extra_trees | everything,2.08
+score_overall,new districts,baseline: score stays the same,2.08
+score_overall,new districts,baseline: average change of other periods,1.956
+score_overall,new districts,ridge | own score + budget,1.803
+score_overall,new districts,extra_trees | own score + budget,1.94
+score_overall,new districts,ridge | own score only,1.832
+score_overall,new districts,extra_trees | own score only,1.929
+score_overall,new districts,ridge | everything,2.437
+score_overall,new districts,extra_trees | everything,1.895
+score_education,new period,baseline: score stays the same,6.956
+score_education,new period,baseline: average change of other periods,9.038
+score_education,new period,ridge | own score + budget,10.126
+score_education,new period,extra_trees | own score + budget,8.916
+score_education,new period,ridge | own score only,9.982
+score_education,new period,extra_trees | own score only,9.032
+score_education,new period,ridge | everything,13.608
+score_education,new period,extra_trees | everything,9.073
+score_education,new districts,baseline: score stays the same,6.956
+score_education,new districts,baseline: average change of other periods,7.043
+score_education,new districts,ridge | own score + budget,7.2
+score_education,new districts,extra_trees | own score + budget,6.843
+score_education,new districts,ridge | own score only,7.13
+score_education,new districts,extra_trees | own score only,6.795
+score_education,new districts,ridge | everything,6.239
+score_education,new districts,extra_trees | everything,6.551
+score_healthcare,new period,baseline: score stays the same,8.977
+score_healthcare,new period,baseline: average change of other periods,9.622
+score_healthcare,new period,ridge | own score + budget,7.831
+score_healthcare,new period,extra_trees | own score + budget,9.162
+score_healthcare,new period,ridge | own score only,7.646
+score_healthcare,new period,extra_trees | own score only,8.803
+score_healthcare,new period,ridge | everything,7.762
+score_healthcare,new period,extra_trees | everything,8.706
+score_healthcare,new districts,baseline: score stays the same,8.977
+score_healthcare,new districts,baseline: average change of other periods,9.151
+score_healthcare,new districts,ridge | own score + budget,7.333
+score_healthcare,new districts,extra_trees | own score + budget,8.5
+score_healthcare,new districts,ridge | own score only,7.248
+score_healthcare,new districts,extra_trees | own score only,8.065
+score_healthcare,new districts,ridge | everything,9.707
+score_healthcare,new districts,extra_trees | everything,7.407
