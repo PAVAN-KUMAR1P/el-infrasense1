@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karnataka budget splitter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f7,#141719);--panel:light-dark(#fff,#1d2124);--ink:light-dark(#111517,#eef1f2);--mute:light-dark(#5b6670,#9aa6ae);--line:light-dark(#d5dbe0,#30373c);--acc:light-dark(#c81e14,#ff7a70);--good:light-dark(#0b7a5a,#6fdcb7);--bar:light-dark(#1f7a7a,#4fb3ad);--track:light-dark(#e7ebee,#2a3136)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(28px,4vw,42px)}h2{font-size:21px}
+.band{padding:clamp(18px,2.6vw,34px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.pt0{padding-top:0}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}.top p{margin:8px 0 0;max-width:72ch;color:var(--mute)}a{color:inherit}
+.main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}.mute{color:var(--mute)}.small{font-size:13.5px}
+label{display:block;font-weight:600;font-size:14.5px;margin-top:18px}label:first-of-type{margin-top:12px}label span{float:right}
+input{font:inherit;color:inherit}input[type=number]{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:17px;margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--bar);height:28px;margin:2px 0 0}.hint{font-size:13px;color:var(--mute);margin:0;line-height:1.4}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;margin:20px 8px 0 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{border-radius:8px;padding:10px 14px;margin-bottom:14px;background:color-mix(in srgb,var(--acc) 12%,transparent)}.msg:empty{display:none}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px}.kpi b{display:block;font:700 27px/1.2 "Inter Tight",Inter,sans-serif}
+table{width:100%;border-collapse:collapse}th{font-size:13px;font-weight:600;color:var(--mute);text-align:right;vertical-align:bottom;padding:6px 8px;border-bottom:1px solid var(--line)}td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}td.b{width:30%}
+.tr{position:relative;height:16px;background:var(--track);border-radius:4px}.tr i{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:4px}.tr u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+td input[type=number]{width:74px;min-height:40px;font-size:15px;padding:4px 6px;text-align:right;margin:0}
+.up{color:var(--good)}.down{color:var(--acc)}.scroll{overflow-x:auto}ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}
+@media(max-width:900px){.main{grid-template-columns:1fr}}
+@media(max-width:560px){.kpi{grid-template-columns:1fr;gap:10px}.kpi b{font-size:23px}.key{display:none}table{font-size:14px}td.b,th.b,.opt{display:none}}
+</style></head><body>
+<header class="band top"><div class="wrap"><h1>Karnataka budget splitter</h1>
+<p>Enter the state budget to see one reasonable way to share it across the nine development parameters. It follows fixed rules that you can change. <a href="index.html">Back to the district dashboard</a></p></div></header>
+<section class="band"><div class="wrap main">
+<form class="card" id="f" onsubmit="return false"><h2>Your budget</h2>
+<label for="total">Total state budget (₹ crore)</label><input type="number" id="total" min="0" step="1000"><p class="hint">Without debt repayment. Starts at the 2026-27 budget.</p>
+<label for="share">Share for the nine parameters <span class="num" id="o_share"></span></label><input type="range" id="share" min="30" max="65" step=".1"><p class="hint">It was 46.4% in 2024-25. The rest pays interest, pensions, welfare and administration.</p>
+<label for="protect">Protect existing services <span class="num" id="o_protect"></span></label><input type="range" id="protect" min="50" max="100" step="1"><p class="hint">Paid first, for salaries and running schemes.</p>
+<label for="need">Priority to weak areas <span class="num" id="o_need"></span></label><input type="range" id="need" min="0" max="4" step=".5"><p class="hint">0 gives everyone the same rise. Higher gives more to low scores.</p>
+<label for="cap">Largest rise allowed <span class="num" id="o_cap"></span></label><input type="range" id="cap" min="5" max="100" step="5"><p class="hint">After inflation, for any one parameter.</p>
+<label for="years">Years after 2024-25</label><input type="number" id="years" min="1" max="6" step="1">
+<button type="button" id="reset">Reset</button><button type="button" id="csv">Download CSV</button></form>
+<div><div class="msg" id="msg" role="status"></div>
+<div class="card"><div class="kpi"><div><span class="small mute">For the nine parameters</span><b class="num" id="k1"></b></div><div><span class="small mute">Change after inflation</span><b class="num" id="k2"></b></div><div><span class="small mute">Expected development score</span><b class="num" id="k3"></b><span class="small mute num" id="k3b"></span></div></div>
+<h2>Suggested split</h2><p class="hint key" style="margin:4px 0 8px">Bar: suggested amount. Vertical line: cost of keeping 2024-25 services going.</p>
+<div class="scroll"><table><thead><tr><th>Parameter</th><th class="opt">Score now</th><th class="b"></th><th>₹ crore</th><th>Change after inflation</th><th class="opt">2026-27 budget</th><th class="opt">Inflation, % a year</th></tr></thead><tbody id="rows"></tbody></table></div></div></div>
+</div></section>
+<section class="band pt0"><div class="wrap card"><h2>What this can and cannot tell you</h2><ul>
+<li><b>The split does not change the expected score.</b> Past data does not show which parameter gives the most development per rupee, so the score uses only the total.</li>
+<li><b>The score range is wide on purpose.</b> It joins the model's past error with the uncertain effect of spending, which was measured on district panchayat budgets and may differ for the whole state budget.</li>
+<li><b>Need is measured by the development score.</b> Healthcare's score covers immunisation only, so its real need may be higher.</li>
+<li><b>Inflation starts at each parameter's average for 2022-23 to 2024-25.</b> Power and fuel prices move sharply, so change that one if you have a better figure.</li>
+<li><b>The 2026-27 column is the government's own budget.</b> Industry, digital and human capital had no comparable figure. Public amenities means water supply and police.</li></ul>
+<p class="small mute" style="margin:14px 0 0">Sources: PRS Legislative Research, CAG, RBI, Economic Survey, Karnataka at a Glance.</p></div></section>
+<script>
+const C={"params": [{"name": "Agriculture", "spent": 43482.0, "score": 36.9, "inflation": 6.2, "plan": 46400}, {"name": "Education", "spent": 34210.0, "score": 52.3, "inflation": 5.0, "plan": 44054}, {"name": "Healthcare", "spent": 14513.0, "score": 48.2, "inflation": 5.0, "plan": 17731}, {"name": "Industry", "spent": 2085.7, "score": 43.6, "inflation": 5.4, "plan": null}, {"name": "Roads", "spent": 17291.0, "score": 52.2, "inflation": 1.8, "plan": 18123}, {"name": "Digital", "spent": 741.1, "score": 25.7, "inflation": 5.4, "plan": null}, {"name": "Human capital", "spent": 1078.1, "score": 47.7, "inflation": 5.0, "plan": null}, {"name": "Energy", "spent": 27285.0, "score": 42.3, "inflation": 6.4, "plan": 29902}, {"name": "Public amenities", "spent": 18693.0, "score": 39.5, "inflation": 1.8, "plan": 25473}], "defaults": {"total": 412688, "share": 46.4, "years": 2, "protect": 95.0, "need": 1.0, "cap": 40.0}, "now": 43.1, "next": 43.9, "err": 1.4, "effect": [-0.46, 0.106, 2.841]};
+function split(c,o){const P=c.params,pool=o.total*o.share/100,n=P.length,sum=a=>a.reduce((x,y)=>x+y,0);
+ const keep=P.map(p=>p.spent*Math.pow(1+((o.inflation||{})[p.name]??p.inflation)/100,o.years)),floor=keep.map(k=>k*o.protect/100),gap=P.map(p=>100-p.score),mg=sum(gap)/n;
+ let a,status,left=0;
+ if(pool<=sum(floor)){a=floor.map(f=>f*pool/sum(floor));status="short"}
+ else{a=floor.slice();left=pool-sum(floor);const top=keep.map((k,i)=>Math.max(floor[i],k*(1+o.cap/100))),w=keep.map((k,i)=>k*Math.pow(gap[i]/mg,o.need));
+  for(let t=0;t<60;t++){const op=a.map((_,i)=>i).filter(i=>a[i]<top[i]-1e-9);if(left<1e-6||!op.length)break;const sw=sum(op.map(i=>w[i]));let used=0;for(const i of op){const d=Math.min(left*w[i]/sw,top[i]-a[i]);a[i]+=d;used+=d}left-=used}
+  status=left<1?"ok":"capped"}
+ const ratio=sum(a)/sum(keep),r=Math.log(Math.max(ratio,1e-9))/Math.log(1.1),x=c.effect.map(k=>k*r);
+ return{pool,keep,alloc:a,status,unallocated:Math.max(left,0),real_change_pct:(ratio-1)*100,score:c.next+x[1],low:c.next+Math.min(...x)-c.err,high:c.next+Math.max(...x)+c.err}}
+if(typeof module!=="undefined")module.exports={split,C};else{
+const $=i=>document.getElementById(i),cr=v=>Math.round(v).toLocaleString("en-IN"),pc=v=>(v>=0.05?"+":v<=-0.05?"−":"")+Math.abs(v).toFixed(1)+"%",ids=["total","share","years","protect","need","cap"];let inf={},last;
+$("rows").innerHTML=C.params.map((p,i)=>`<tr><td>${p.name}</td><td class="num opt">${p.score.toFixed(0)}</td><td class="b"><div class="tr"><i id="b${i}"></i><u id="m${i}"></u></div></td><td class="num" id="a${i}"></td><td class="num" id="c${i}"></td><td class="num opt">${p.plan?cr(p.plan):'<span class="mute">not found</span>'}</td><td class="opt"><input type="number" step=".1" min="-20" max="50" id="f${i}" aria-label="${p.name}: inflation, % a year"></td></tr>`).join("");
+function read(){const o={};for(const k of ids){const e=$(k);let v=parseFloat(e.value);if(!isFinite(v))v=C.defaults[k];if(e.min!=="")v=Math.max(+e.min,v);if(e.max!=="")v=Math.min(+e.max,v);o[k]=v}o.years=Math.round(o.years);C.params.forEach((p,i)=>{const v=parseFloat($("f"+i).value);inf[p.name]=isFinite(v)?Math.min(50,Math.max(-20,v)):p.inflation});o.inflation=inf;return o}
+function draw(){const o=read(),r=last=split(C,o),mx=Math.max(...r.alloc,...r.keep,1);
+ $("o_share").textContent=o.share.toFixed(1)+"%";$("o_protect").textContent=o.protect+"%";$("o_need").textContent=o.need;$("o_cap").textContent=o.cap+"%";
+ $("k1").textContent="₹"+cr(r.pool)+" cr";$("k2").textContent=pc(r.real_change_pct);$("k3").textContent=o.total>0?r.score.toFixed(1):"–";$("k3b").textContent=o.total>0?`${C.now} now · range ${r.low.toFixed(0)} to ${r.high.toFixed(0)}`:"";
+ r.alloc.forEach((a,i)=>{const d=(a/r.keep[i]-1)*100;$("b"+i).style.width=a/mx*100+"%";$("m"+i).style.left=`calc(${r.keep[i]/mx*100}% - 1px)`;$("a"+i).textContent=cr(a);$("c"+i).textContent=pc(d);$("c"+i).className="num "+(d>=0.05?"up":d<=-0.05?"down":"")});
+ $("msg").textContent=r.status==="short"?"This budget cannot pay for the protected services. Every parameter is cut by the same proportion.":r.status==="capped"?`Every parameter has reached the largest rise allowed. ₹${cr(r.unallocated)} crore is left over.`:""}
+function reset(){ids.forEach(k=>$(k).value=C.defaults[k]);C.params.forEach((p,i)=>$("f"+i).value=p.inflation);draw()}
+$("f").addEventListener("input",draw);$("rows").addEventListener("input",draw);$("reset").onclick=reset;
+$("csv").onclick=async()=>{const t="Parameter,Score now,Spent 2024-25 (Rs crore),Cost of same services,Suggested,Change after inflation %\n"+C.params.map((p,i)=>[p.name,p.score,p.spent,last.keep[i].toFixed(0),last.alloc[i].toFixed(0),((last.alloc[i]/last.keep[i]-1)*100).toFixed(1)].join(",")).join("\n");try{const d=window.claude?await claude.use("downloads"):null;if(d){await d.save({filename:"budget_split.csv",data:t});return}}catch(e){return}const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));l.download="budget_split.csv";l.click()};
+reset()}
+</script></body></html>

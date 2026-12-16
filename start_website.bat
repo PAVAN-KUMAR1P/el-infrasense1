@@ -42,6 +42,6 @@ exit /b 1
 :failed
 echo.
 echo The website is running, but the packages for the API did not install.
-echo Read the error shown above, fix it, then run this file again.
+echo Copy the error shown above and send it to Claude.
 pause
 exit /b 1

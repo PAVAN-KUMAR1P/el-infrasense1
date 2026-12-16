@@ -193,6 +193,7 @@ function drawFind(){const I=D.insights,m=I.moran.at(-1),best=I.scores.filter(s=>
   $("find").innerHTML=cards.map(([h,p])=>`<div class="card"><h3>${esc(h)}</h3><p class="small" style="margin:0">${esc(p)}</p></div>`).join("")}
 
 async function save(filename,data,mime,at="dlMsg"){const msg=$(at);msg.textContent="";
+  try{const dl=window.claude?await claude.use("downloads"):null;if(dl){await dl.save({filename,data});msg.textContent=L("Saved.","ಉಳಿಸಲಾಗಿದೆ.");return}}catch(e){msg.textContent=L("Download was declined or unavailable.","ಡೌನ್‌ಲೋಡ್ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.");return}
   const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:mime}));const a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 function csv(){const q=v=>{v=v==null?"":String(v);return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
   const head=["year","district","development_index","rank","tier",...D.params.map(p=>p+"_index"),"per_capita_income_rs",...D.features.map(f=>f.id)];
